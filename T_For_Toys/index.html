@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>T For Toys</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-brand">
+      <a href="#" class="logo" data-section="home">T For <span>Toys</span></a>
+      <span class="tagline">Official Online Store</span>
+    </div>
+    <div class="header-search">
+      <label for="global-search" class="visually-hidden">Search toys by name or keyword</label>
+      <input id="global-search" type="search" placeholder="Search toys by name or keyword..." autocomplete="off" />
+    </div>
+    <nav class="main-nav">
+      <button data-section="home">Home</button>
+      <button data-section="catalog">Toys</button>
+      <button data-section="wishlist">Wishlist</button>
+      <button data-section="quiz">Toy Finder</button>
+      <button data-section="orders">Track Order</button>
+      <button data-section="tips">Parenting Tips</button>
+      <button data-section="cart">Cart</button>
+      <button data-section="rewards">Rewards</button>
+      <div id="auth-nav" class="auth-nav"></div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME PAGE -->
+    <section id="home" class="page-section active">
+      <section class="hero">
+        <div class="hero-content">
+          <h1>T For Toys – Official Online Store</h1>
+          <p>Discover colorful, high-quality toys that spark imagination and build skills for every age.</p>
+          <div class="hero-cta">
+            <button class="primary" data-section="catalog">Explore Toys</button>
+            <button class="secondary" data-section="quiz">Find the Perfect Toy</button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="bubble bubble-1"></div>
+          <div class="bubble bubble-2"></div>
+          <div class="bubble bubble-3"></div>
+        </div>
+      </section>
+
+      <section class="notifications">
+        <div class="notifications-header">
+          <h2>Latest from T For Toys</h2>
+          <!-- BACKEND INTEGRATION: feed this from /api/notifications -->
+        </div>
+        <div id="notifications-list" class="notifications-list"></div>
+        <div id="notifications-status" class="status-message"></div>
+      </section>
+
+      <section class="highlights">
+        <div class="highlight-card">
+          <h2>Popular Toys</h2>
+          <!-- Filled dynamically from /api/toys filtered by popularity -->
+          <div id="popular-toys" class="toy-grid toy-grid-small"></div>
+        </div>
+        <div class="highlight-card">
+          <h2>Educational Toys</h2>
+          <!-- Filled dynamically from /api/toys filtered by category/flag -->
+          <div id="educational-toys" class="toy-grid toy-grid-small"></div>
+        </div>
+        <div class="highlight-card">
+          <h2>New Arrivals</h2>
+          <!-- Filled dynamically from /api/toys filtered by created_at/date -->
+          <div id="new-arrivals" class="toy-grid toy-grid-small"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TOY CATALOG PAGE -->
+    <section id="catalog" class="page-section">
+      <header class="section-header">
+        <h2>Toy Catalog</h2>
+        <p>Browse our full collection of toys for all ages.</p>
+      </header>
+
+      <div class="catalog-controls">
+        <div class="filter-group">
+          <label for="ageFilter">Age Range</label>
+          <select id="ageFilter">
+            <option value="">All ages</option>
+            <option value="0-2">0-2 years</option>
+            <option value="3-5">3-5 years</option>
+            <option value="6-8">6-8 years</option>
+            <option value="9-12">9-12 years</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="text" placeholder="Search by name or skill..." />
+        </div>
+      </div>
+
+      <!-- Main catalog grid, filled dynamically from /api/toys -->
+      <div id="toy-catalog" class="toy-grid"></div>
+
+      <div id="catalog-status" class="status-message"></div>
+    </section>
+
+    <!-- TOY DETAILS PAGE -->
+    <section id="details" class="page-section">
+      <button id="back-to-catalog" class="link-button">&larr; Back to Catalog</button>
+      <!-- Filled dynamically from /api/toys/{id} -->
+      <div id="toy-details" class="toy-details"></div>
+      <div id="details-status" class="status-message"></div>
+    </section>
+
+    <!-- TOY FINDER QUIZ PAGE -->
+    <section id="quiz" class="page-section">
+      <header class="section-header">
+        <h2>Toy Finder Quiz</h2>
+        <p>Answer a few questions and we’ll recommend toys just for your child.</p>
+      </header>
+
+      <form id="toy-finder-form" class="quiz-form">
+        <div class="form-group">
+          <label for="quiz-age">Child's Age</label>
+          <select id="quiz-age" name="age" required>
+            <option value="">Select age range</option>
+            <option value="0-2">0-2 years</option>
+            <option value="3-5">3-5 years</option>
+            <option value="6-8">6-8 years</option>
+            <option value="9-12">9-12 years</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Interests (choose one or more)</label>
+          <div class="pill-group">
+            <label><input type="checkbox" name="interests" value="creative" /> Creative</label>
+            <label><input type="checkbox" name="interests" value="outdoor" /> Outdoor</label>
+            <label><input type="checkbox" name="interests" value="science" /> Science</label>
+            <label><input type="checkbox" name="interests" value="building" /> Building</label>
+            <label><input type="checkbox" name="interests" value="music" /> Music</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Skills you want to build</label>
+          <div class="pill-group">
+            <label><input type="checkbox" name="skills" value="fine-motor" /> Fine motor</label>
+            <label><input type="checkbox" name="skills" value="problem-solving" /> Problem solving</label>
+            <label><input type="checkbox" name="skills" value="social" /> Social</label>
+            <label><input type="checkbox" name="skills" value="language" /> Language</label>
+          </div>
+        </div>
+
+        <button type="submit" class="primary">Get Recommendations</button>
+      </form>
+
+      <!-- Recommendations filled dynamically from /api/recommendations -->
+      <section class="quiz-results">
+        <h3>Recommended Toys</h3>
+        <div id="quiz-recommendations" class="toy-grid toy-grid-small"></div>
+        <div id="quiz-status" class="status-message"></div>
+      </section>
+    </section>
+
+    <!-- CART PAGE -->
+    <section id="cart" class="page-section">
+      <header class="section-header">
+        <h2>Your Cart</h2>
+        <p>Review your selected toys before checkout.</p>
+      </header>
+
+      <!-- Cart items filled dynamically from in-memory cart (and optionally /api/cart) -->
+      <div id="cart-items" class="cart-items"></div>
+
+      <div class="cart-summary">
+        <div class="summary-line">
+          <span>Items:</span>
+          <span id="cart-items-count">0</span>
+        </div>
+        <div class="summary-line">
+          <span>Total:</span>
+          <span id="cart-total-price">$0.00</span>
+        </div>
+        <button class="primary" id="cart-checkout-btn" disabled>Proceed to Checkout</button>
+      </div>
+
+      <div id="cart-status" class="status-message"></div>
+    </section>
+
+    <!-- WISHLIST PAGE -->
+    <section id="wishlist" class="page-section">
+      <header class="section-header">
+        <h2>Your Wishlist</h2>
+        <p>Save your favorite T For Toys and come back to them anytime.</p>
+      </header>
+
+      <div id="wishlist-items" class="toy-grid"></div>
+      <div id="wishlist-status" class="status-message"></div>
+    </section>
+
+    <!-- ORDER TRACKING PAGE -->
+    <section id="orders" class="page-section">
+      <header class="section-header">
+        <h2>Order Tracking</h2>
+        <p>Track orders placed on the T For Toys online store.</p>
+      </header>
+
+      <form id="order-tracking-form" class="order-form">
+        <div class="form-group">
+          <label for="order-id">Order ID</label>
+          <input id="order-id" name="orderId" type="text" required placeholder="Enter your order ID" />
+        </div>
+        <div class="form-group">
+          <label for="order-email">Email used at checkout</label>
+          <input id="order-email" name="email" type="email" required placeholder="you@example.com" />
+        </div>
+        <button type="submit" class="primary">Check Status</button>
+      </form>
+
+      <div id="order-tracking-result" class="order-result"></div>
+      <div id="order-tracking-status" class="status-message"></div>
+    </section>
+
+    <!-- REWARDS PAGE -->
+    <section id="rewards" class="page-section">
+      <header class="section-header">
+        <h2>Rewards</h2>
+        <p>Earn points every time you play and save.</p>
+      </header>
+
+      <!-- Rewards info loaded dynamically from /api/rewards or /api/user/points -->
+      <div id="rewards-info" class="rewards-card">
+        <div class="points">
+          <span class="label">Your Points</span>
+          <span id="reward-points" class="value">--</span>
+        </div>
+        <div class="tier">
+          <span class="label">Tier</span>
+          <span id="reward-tier" class="value">--</span>
+        </div>
+        <p id="reward-message" class="reward-message"></p>
+      </div>
+
+      <div id="rewards-status" class="status-message"></div>
+    </section>
+
+    <!-- PARENTING TIPS PAGE -->
+    <section id="tips" class="page-section">
+      <header class="section-header">
+        <h2>Parenting Tips</h2>
+        <p>Expert advice to support playful learning at home.</p>
+      </header>
+
+      <!-- Articles filled dynamically from /api/articles -->
+      <div id="articles" class="articles-list"></div>
+
+      <div id="articles-status" class="status-message"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="social-media">
+      <span>Follow T For Toys:</span>
+      <!-- Actual URLs can be updated; buttons are simple links -->
+      <a href="#" target="_blank" rel="noopener" class="social-btn">Instagram</a>
+      <a href="https://www.facebook.com/share/g/1CBRTadmCD/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social-btn">Facebook</a>      <a href="#" target="_blank" rel="noopener" class="social-btn">YouTube</a>
+    </div>
+    <p>&copy; <span id="year"></span> T For Toys. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

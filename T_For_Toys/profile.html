@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Profile – T For Toys</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header auth-page-header">
+    <div class="header-brand">
+      <a href="index.html" class="logo">T For <span>Toys</span></a>
+      <span class="tagline">Official Online Store</span>
+    </div>
+    <nav class="auth-header-nav">
+      <a href="index.html" class="auth-link">Store</a>
+      <button type="button" id="profile-logout" class="auth-link auth-logout">Logout</button>
+    </nav>
+  </header>
+
+  <main class="auth-page-main profile-page">
+    <h1 class="profile-title">My Profile</h1>
+
+    <section class="profile-section" id="profile-info">
+      <h2>Account</h2>
+      <div class="profile-card">
+        <p><strong>Name:</strong> <span id="profile-name">—</span></p>
+        <p><strong>Email:</strong> <span id="profile-email">—</span></p>
+        <p><strong>Reward points:</strong> <span id="profile-points">—</span></p>
+      </div>
+      <p id="profile-status" class="status-message"></p>
+    </section>
+
+    <section class="profile-section" id="profile-wishlist">
+      <h2>Wishlist</h2>
+      <div id="profile-wishlist-list" class="profile-toy-grid"></div>
+      <p id="profile-wishlist-status" class="status-message"></p>
+    </section>
+
+    <section class="profile-section" id="profile-orders">
+      <h2>Order history</h2>
+      <div id="profile-orders-list" class="profile-orders-list"></div>
+      <p id="profile-orders-status" class="status-message"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer auth-page-footer">
+    <p>&copy; <span id="year"></span> T For Toys. All rights reserved.</p>
+  </footer>
+
+  <script src="profile.js" defer></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

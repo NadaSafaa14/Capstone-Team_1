@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign Up – T For Toys</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header auth-page-header">
+    <div class="header-brand">
+      <a href="index.html" class="logo">T For <span>Toys</span></a>
+      <span class="tagline">Official Online Store</span>
+    </div>
+    <nav class="auth-header-nav">
+      <a href="login.html" class="auth-link">Login</a>
+    </nav>
+  </header>
+
+  <main class="auth-page-main">
+    <section class="auth-card">
+      <h1>Create an account</h1>
+      <p class="auth-subtitle">Join T For Toys to save favorites and track orders</p>
+
+      <form id="signup-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input id="signup-name" name="fullName" type="text" required placeholder="Your full name" autocomplete="name" />
+          <span class="field-error" id="signup-name-error" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email</label>
+          <input id="signup-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" />
+          <span class="field-error" id="signup-email-error" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input id="signup-password" name="password" type="password" required placeholder="••••••••" autocomplete="new-password" minlength="6" />
+          <span class="field-error" id="signup-password-error" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="signup-confirm">Confirm Password</label>
+          <input id="signup-confirm" name="confirmPassword" type="password" required placeholder="••••••••" autocomplete="new-password" />
+          <span class="field-error" id="signup-confirm-error" aria-live="polite"></span>
+        </div>
+        <p class="form-error" id="signup-form-error" aria-live="polite"></p>
+        <button type="submit" class="primary btn-block">Sign Up</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account? <a href="login.html">Login</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer auth-page-footer">
+    <p>&copy; <span id="year"></span> T For Toys. All rights reserved.</p>
+  </footer>
+
+  <script src="auth-pages.js" defer></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
